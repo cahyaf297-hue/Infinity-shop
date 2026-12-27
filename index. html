@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinity Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#17132b;border-bottom:2px solid #8b5cf6;font-size:24px;font-weight:bold}
+header span{color:#a78bfa}
+.hero{text-align:center;padding:50px 20px;background:linear-gradient(135deg,#26164c,#10172c)}
+.hero h1{font-size:35px}
+.hero p{color:#ccc}
+.container{padding:20px;max-width:900px;margin:auto}
+h2{color:#a78bfa}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:#19192c;padding:18px;border-radius:15px;border:1px solid #343451}
+.card h3{margin-top:0}
+.card p{color:#bbb}
+.price{color:#50e3ff;font-weight:bold}
+button{background:#8b5cf6;color:white;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold}
+input{width:100%;padding:12px;margin:8px 0;background:#19192c;color:white;border:1px solid #555;border-radius:8px}
+footer{text-align:center;padding:25px;color:#aaa}
+@media(max-width:450px){.grid{grid-template-columns:1fr 1fr}.card{padding:12px}}
+</style>
+</head>
+<body>
+
+<header>INFINITY <span>SHOP</span></header>
+
+<div class="hero">
+<h1>Top Up Your World</h1>
+<p>Top up game dan produk digital dengan mudah!</p>
+</div>
+
+<div class="container">
+<h2>🔥 Produk Pilihan</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Mobile Legends</h3>
+<p>Diamond MLBB</p>
+<p class="price">Mulai Rp5.000</p>
+<button onclick="pesan('Mobile Legends')">Pesan</button>
+</div>
+
+<div class="card">
+<h3>Free Fire</h3>
+<p>Diamond FF</p>
+<p class="price">Mulai Rp5.000</p>
+<button onclick="pesan('Free Fire')">Pesan</button>
+</div>
+
+<div class="card">
+<h3 PUBG Mobile</h3>
+<p>UC PUBG</p>
+<p class="price">Mulai Rp10.000</p>
+<button onclick="pesan('PUBG Mobile')">Pesan</button>
+</div>
+
+<div class="card">
+<h3>Roblox</h3>
+<p>Robux</p>
+<p class="price">Mulai Rp10.000</p>
+<button onclick="pesan('Roblox')">Pesan</button>
+</div>
+
+</div>
+
+<h2>🛒 Form Pemesanan</h2>
+<input id="nama" placeholder="Nama pemesan">
+<input id="idgame" placeholder="ID akun game">
+<input id="server" placeholder="Server (jika ada)">
+<input id="produk" placeholder="Nama produk">
+<button onclick="kirim()">Pesan via WhatsApp</button>
+</div>
+
+<footer>© 2026 Infinity Shop | Digital Store</footer>
+
+<script>
+function pesan(n){
+document.getElementById('produk').value=n;
+document.getElementById('produk').scrollIntoView();
+}
+function kirim(){
+let nama=document.getElementById('nama').value;
+let id=document.getElementById('idgame').value;
+let server=document.getElementById('server').value;
+let produk=document.getElementById('produk').value;
+
+if(!nama||!id||!produk){
+alert('Lengkapi nama, ID akun, dan produk!');
+return;
+}
+
+let pesan='Halo Admin Infinity Shop! Saya mau pesan '+produk+
+'\nNama: '+nama+
+'\nID: '+id+
+'\nServer: '+server;
+
+window.open('https://wa.me/628XXXXXXXXXX?text='+encodeURIComponent(pesan));
+}
+</script>
+</body>
+</html>
